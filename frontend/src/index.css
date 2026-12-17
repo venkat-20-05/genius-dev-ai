@@ -1,0 +1,26 @@
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #080d1a;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
