@@ -683,3 +683,330 @@
     padding: 18px;
   }
 }
+
+/* =========================================
+   GENIUS DEV AI - FULL RESPONSIVE DESIGN
+========================================= */
+
+/* Global layout protection */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Dashboard responsive layout */
+.dashboard {
+  width: 100%;
+  max-width: 100%;
+  padding: 40px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard h1 {
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stats-grid,
+.review-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.activity-section,
+.review-findings-section,
+.quality-score-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Code editor */
+.code-editor {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: auto;
+  overflow-wrap: normal;
+  -webkit-overflow-scrolling: touch;
+  font-size: 14px;
+}
+
+.activity-section select {
+  max-width: 100%;
+}
+
+.explanation-box,
+.explanation-text,
+.review-finding-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet layout */
+@media screen and (max-width: 1024px) {
+  .dashboard {
+    padding: 30px;
+  }
+
+  .stats-grid,
+  .review-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .navbar {
+    padding: 0 22px;
+  }
+
+  .navbar-search {
+    width: 170px;
+  }
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid #243453;
+  }
+
+  .sidebar-logo {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .sidebar-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 14px 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-left h2 {
+    font-size: 18px;
+  }
+
+  .navbar-right {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-search {
+    width: 150px;
+    max-width: 100%;
+  }
+
+  .user-profile {
+    font-size: 12px;
+  }
+
+  .dashboard {
+    padding: 24px 18px;
+    text-align: left;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .stats-grid,
+  .review-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stats-card,
+  .review-stat-card {
+    padding: 16px;
+  }
+
+  .stats-value,
+  .review-stat-card strong {
+    font-size: 24px;
+  }
+
+  .activity-section {
+    margin-top: 24px;
+    padding: 18px;
+  }
+
+  .activity-section h2 {
+    font-size: 19px;
+  }
+
+  .review-findings-section {
+    padding: 18px;
+  }
+
+  .quality-score-card {
+    padding: 18px;
+  }
+
+  .review-finding-card {
+    padding: 15px;
+  }
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 480px) {
+  .dashboard {
+    padding: 20px 14px;
+  }
+
+  .dashboard h1 {
+    font-size: 24px;
+  }
+
+  .dashboard > p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .sidebar {
+    padding: 14px;
+  }
+
+  .sidebar-logo {
+    font-size: 18px;
+  }
+
+  .sidebar-nav a {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+
+  .navbar {
+    padding: 12px 14px;
+  }
+
+  .navbar-left h2 {
+    font-size: 16px;
+  }
+
+  .navbar-search {
+    width: 100%;
+  }
+
+  .navbar-right {
+    width: 100%;
+  }
+
+  .stats-grid,
+  .review-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-section {
+    padding: 15px;
+  }
+
+  .code-editor {
+    min-height: 220px;
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .explain-button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .quality-score-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .quality-score-header strong {
+    font-size: 22px;
+  }
+
+  .review-finding-top {
+    flex-wrap: wrap;
+  }
+
+  .clear-review-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .activity-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .activity-time {
+    margin-left: 57px;
+  }
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .feature-card:hover,
+  .stats-card:hover,
+  .review-stat-card:hover,
+  .explain-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
