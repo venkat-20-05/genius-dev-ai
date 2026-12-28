@@ -2,6 +2,9 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
 function CodeExplainer() {
   const [language, setLanguage] = useState("Python");
   const [code, setCode] = useState("");
@@ -15,9 +18,7 @@ function CodeExplainer() {
   useEffect(() => {
     async function checkBackend() {
       try {
-        const response = await fetch(
-          "http://127.0.0.1:8000/health"
-        );
+        const response = await fetch(`${API_BASE_URL}/health`);
 
         if (!response.ok) {
           throw new Error("Backend request failed");
@@ -45,25 +46,24 @@ function CodeExplainer() {
     setExplanation("");
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/explain",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            language,
-            code,
-          }),
-        }
-      );
+      const response = await fetch(`${API_BASE_URL}/explain`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          language,
+          code,
+        }),
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          data.detail || "Backend request failed."
+          typeof data.detail === "string"
+            ? data.detail
+            : "Backend request failed."
         );
       }
 
@@ -96,7 +96,9 @@ function CodeExplainer() {
           Backend Status: <strong>{backendStatus}</strong>
         </p>
 
-        <label htmlFor="language">Programming Language</label>
+        <label htmlFor="language">
+          Programming Language
+        </label>
 
         <select
           id="language"
@@ -138,9 +140,7 @@ function CodeExplainer() {
             <h3>Code Explanation</h3>
 
             <div className="explanation-text">
-              <ReactMarkdown>
-                {explanation}
-              </ReactMarkdown>
+              <ReactMarkdown>{explanation}</ReactMarkdown>
             </div>
           </div>
         )}
