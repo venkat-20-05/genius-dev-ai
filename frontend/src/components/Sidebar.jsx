@@ -16,9 +16,14 @@ function Sidebar() {
           💻 Code Explainer
         </NavLink>
 
-        <a href="#">🔍 Code Reviewer</a>
+        <NavLink to="/code-reviewer">
+          🔍 Code Reviewer
+        </NavLink>
+
         <a href="#">📂 GitHub Analyzer</a>
+
         <a href="#">📄 Resume Analyzer</a>
+
         <a href="#">🎯 Interview Prep</a>
 
       </nav>

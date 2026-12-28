@@ -12,6 +12,7 @@ from openai import OpenAI
 from pydantic import BaseModel
 
 from language_analyzer import analyze_code
+from code_reviewer import review_code
 
 
 # ==================================================
@@ -1603,4 +1604,49 @@ Explain this code step by step.
         raise HTTPException(
             status_code=502,
             detail="AI explanation service is temporarily unavailable."
+        )
+
+# ==================================================
+# 11. CODE REVIEWER API
+# ==================================================
+
+@app.post("/review")
+def review_source_code(request: ExplainRequest):
+
+    if not request.language.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Please select a programming language."
+        )
+
+    if not request.code.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Please provide source code."
+        )
+
+    try:
+        result = review_code(
+            request.language,
+            request.code
+        )
+
+        return {
+            "message": "Code reviewed successfully!",
+            "mode": "static",
+            "review": result
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except Exception:
+        logger.exception("Code review failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Code review service encountered an unexpected error."
         )
